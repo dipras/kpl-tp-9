@@ -3,24 +3,38 @@ using Microsoft.AspNetCore.Mvc;
 namespace tp9_10308240021.Controllers
 {
     [ApiController]
-    [Route("[controller]")]
-    public class WeatherForecastController : ControllerBase
+    [Route("api/[controller]")]
+    public class MahasiswaController : ControllerBase
     {
-        private static readonly string[] Summaries =
+        private static readonly List<Mahasiswa> MahasiswaList =
         [
-            "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
+            new Mahasiswa { Nama = "Aldy Prastyo", Nim = "10308240021" }
         ];
 
-        [HttpGet(Name = "GetWeatherForecast")]
-        public IEnumerable<WeatherForecast> Get()
+        [HttpGet]
+        public ActionResult<IEnumerable<Mahasiswa>> GetAll()
         {
-            return Enumerable.Range(1, 5).Select(index => new WeatherForecast
-            {
-                Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                TemperatureC = Random.Shared.Next(-20, 55),
-                Summary = Summaries[Random.Shared.Next(Summaries.Length)]
-            })
-            .ToArray();
+            return Ok(MahasiswaList);
+        }
+
+        [HttpGet("{index}")]
+        public ActionResult<Mahasiswa> GetByIndex(int index)
+        {
+            return Ok(MahasiswaList[index]);
+        }
+
+        [HttpPost]
+        public ActionResult<Mahasiswa> Create(Mahasiswa mahasiswa)
+        {
+            MahasiswaList.Add(mahasiswa);
+            return Ok(mahasiswa);
+        }
+
+        [HttpDelete("{index}")]
+        public ActionResult Delete(int index)
+        {
+            MahasiswaList.RemoveAt(index);
+            return NoContent();
         }
     }
 }

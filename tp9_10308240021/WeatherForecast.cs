@@ -1,13 +1,9 @@
 namespace tp9_10308240021
 {
-    public class WeatherForecast
+    public class Mahasiswa
     {
-        public DateOnly Date { get; set; }
+        public string Nama { get; set; } = string.Empty;
 
-        public int TemperatureC { get; set; }
-
-        public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-
-        public string? Summary { get; set; }
+        public string Nim { get; set; } = string.Empty;
     }
 }
